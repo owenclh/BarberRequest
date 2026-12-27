@@ -40,6 +40,8 @@ struct ContentView: View {
                     Button("Bevestigen") {
                         aanvraag.status = aanvraag.keuze
                     }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(aanvraag.keuze == "")
                 }
                 .buttonStyle(.bordered)
             }
