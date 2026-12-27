@@ -21,7 +21,11 @@ struct ContentView: View {
                 Text(aanvraag.tijd)
                 if aanvraag.status == "Geaccepteerd" {
                     Text(aanvraag.status).foregroundColor(.green)
-                } else {
+                }
+                else if aanvraag.status == "Geweigerd" {
+                    Text(aanvraag.status).foregroundColor(.red)
+                }
+                else {
                     Text(aanvraag.status)
                 }
 
