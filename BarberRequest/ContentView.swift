@@ -1,24 +1,36 @@
-//
-//  ContentView.swift
-//  BarberRequest
-//
-//  Created by Owen Ho on 27/12/2026.
-//
-
 import SwiftUI
 
-struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
+struct Aanvraag: Identifiable {
+    let id = UUID()
+    let naam: String
+    let tijd: String
+    var status = "Nieuw"
 }
 
-#Preview {
-    ContentView()
+struct ContentView: View {
+    @State private var aanvragen = [
+        Aanvraag(naam: "Sam", tijd: "Maandag 14:00"),
+        Aanvraag(naam: "Noah", tijd: "Dinsdag 16:30"),
+        Aanvraag(naam: "Daan", tijd: "Vrijdag 11:00")
+    ]
+
+    var body: some View {
+        List($aanvragen) { $aanvraag in
+            VStack(alignment: .leading) {
+                Text(aanvraag.naam).font(.headline)
+                Text(aanvraag.tijd)
+                Text(aanvraag.status)
+
+                HStack {
+                    Button("Accepteren") {
+                        aanvraag.status = "Geaccepteerd"
+                    }
+                    Button("Weigeren") {
+                        aanvraag.status = "Geweigerd"
+                    }
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+    }
 }
