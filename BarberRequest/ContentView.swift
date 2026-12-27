@@ -36,9 +36,11 @@ struct ContentView: View {
                     Button("Accepteren") {
                         aanvraag.keuze = "Geaccepteerd"
                     }
+                    .tint(aanvraag.keuze == "Geaccepteerd" ? .green : .primary)
                     Button("Weigeren") {
                         aanvraag.keuze = "Geweigerd"
                     }
+                    .tint(aanvraag.keuze == "Geweigerd" ? .red : .primary)
                     Button("Bevestigen") {
                         aanvraag.status = aanvraag.keuze
                     }
