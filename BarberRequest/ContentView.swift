@@ -5,6 +5,7 @@ struct Aanvraag: Identifiable {
     let naam: String
     let tijd: String
     var status = "Nieuw"
+    var keuze = ""
 }
 
 struct ContentView: View {
@@ -31,10 +32,13 @@ struct ContentView: View {
 
                 HStack {
                     Button("Accepteren") {
-                        aanvraag.status = "Geaccepteerd"
+                        aanvraag.keuze = "Geaccepteerd"
                     }
                     Button("Weigeren") {
-                        aanvraag.status = "Geweigerd"
+                        aanvraag.keuze = "Geweigerd"
+                    }
+                    Button("Bevestigen") {
+                        aanvraag.status = aanvraag.keuze
                     }
                 }
                 .buttonStyle(.bordered)
