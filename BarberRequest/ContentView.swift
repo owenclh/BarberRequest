@@ -29,6 +29,8 @@ struct ContentView: View {
                 else {
                     Text(aanvraag.status)
                 }
+                
+                if aanvraag.status == "Nieuw"{
 
                 HStack {
                     Button("Accepteren") {
@@ -44,6 +46,7 @@ struct ContentView: View {
                     .disabled(aanvraag.keuze == "")
                 }
                 .buttonStyle(.bordered)
+            }
             }
         }
     }
