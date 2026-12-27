@@ -19,7 +19,11 @@ struct ContentView: View {
             VStack(alignment: .leading) {
                 Text(aanvraag.naam).font(.headline)
                 Text(aanvraag.tijd)
-                Text(aanvraag.status)
+                if aanvraag.status == "Geaccepteerd" {
+                    Text(aanvraag.status).foregroundColor(.green)
+                } else {
+                    Text(aanvraag.status)
+                }
 
                 HStack {
                     Button("Accepteren") {
